@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Precast Yard Optimizer | AI Dashboard</title>
+    <!-- Google Fonts for modern typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app" class="app-container">
+      <!-- Top Navigation -->
+      <header class="app-header glass-panel">
+        <div class="logo">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path><line x1="4" y1="22" x2="4" y2="15"></line></svg>
+          <h1>Precast Yard Optimizer <span>Pro</span></h1>
+        </div>
+        <div class="weather-widget">
+          <div class="weather-item">
+            <span class="label">Ambient Temp</span>
+            <span class="value" id="ambientTemp">22°C</span>
+          </div>
+          <div class="weather-item">
+            <span class="label">Humidity</span>
+            <span class="value" id="ambientHumidity">45%</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="dashboard-layout">
+        <!-- Sidebar Options: What if simulator -->
+        <aside class="sidebar glass-panel">
+          <div class="sidebar-section">
+            <h2>Optimization Engine</h2>
+            <p class="subtitle">What-If Simulator</p>
+            
+            <div class="toggle-group">
+              <label class="toggle-switch">
+                <input type="checkbox" id="steamCuringToggle">
+                <span class="slider"></span>
+              </label>
+              <div class="toggle-text">
+                <span class="title">Steam Curing</span>
+                <span class="desc">+$45/hr | High Temp Yield</span>
+              </div>
+            </div>
+
+            <div class="toggle-group">
+              <label class="toggle-switch">
+                <input type="checkbox" id="acceleratorsToggle">
+                <span class="slider"></span>
+              </label>
+              <div class="toggle-text">
+                <span class="title">Chemical Accelerators</span>
+                <span class="desc">+$0.15/kg | Early Strength</span>
+              </div>
+            </div>
+            
+            <div class="cost-impact">
+              <h3>Impact Analysis</h3>
+              <div class="impact-item">
+                <span class="label">Cycle Time Avg</span>
+                <strong class="value" id="simCycleTime">12.0h</strong>
+              </div>
+              <div class="impact-item text-warning">
+                <span class="label">Addl. Cost / Cycle</span>
+                <strong class="value" id="simCost">+$0.00</strong>
+              </div>
+            </div>
+          </div>
+          
+          <div class="sidebar-section">
+            <h2>System Alerts</h2>
+            <ul id="alertList" class="alert-list">
+              <!-- Alerts dynamically populated -->
+              <li class="alert-item empty">System is operating normally</li>
+            </ul>
+          </div>
+        </aside>
+
+        <!-- Main Content area (Charts and Predictors) -->
+        <div class="main-content">
+          <div class="kpi-grid" id="kpiGrid">
+            <!-- KPI Cards will be injected by main.js -->
+          </div>
+          
+          <div class="chart-container glass-panel">
+            <header class="chart-header">
+              <h2>Strength Gain Curve vs Target (Demolding: 15 MPa)</h2>
+              <div class="chart-actions">
+                <button class="btn btn-primary" id="btnRefresh">Run Real-Time Data Setup</button>
+              </div>
+            </header>
+            <div id="chartCanvas" class="main-chart"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Application Logic -->
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
